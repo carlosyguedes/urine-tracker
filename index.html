@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Urine Tracker">
+    <meta name="apple-mobile-web-app-title" content="Ester">
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
-    <title>Urine Tracker</title>
+    <title>Ester - Urine Tracker</title>
     
     <!-- PWA Manifest -->
-    <link rel="manifest" href="data:application/json,{%22name%22:%22Urine%20Tracker%22,%22short_name%22:%22Urine%20Tracker%22,%22start_url%22:%22/%22,%22display%22:%22standalone%22,%22theme_color%22:%22%237c3aed%22,%22background_color%22:%22%237c3aed%22}">
+    <link rel="manifest" href="data:application/json,{%22name%22:%22Ester%20-%20Urine%20Tracker%22,%22short_name%22:%22Ester%22,%22start_url%22:%22/%22,%22display%22:%22standalone%22,%22theme_color%22:%22%23E39DAF%22,%22background_color%22:%22%23E39DAF%22}">
     
     <style>
         * {
@@ -22,7 +22,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #E39DAF 0%, #D47A91 100%);
             min-height: 100vh;
             padding: 20px;
             padding-bottom: env(safe-area-inset-bottom);
@@ -42,6 +42,11 @@
         .header h1 {
             font-size: 2em;
             margin-bottom: 5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            opacity: 0.95;
         }
 
         .sync-status {
@@ -62,13 +67,13 @@
             border-radius: 15px;
             padding: 20px;
             margin-bottom: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
 
         .btn-primary {
             width: 100%;
             padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #E39DAF 0%, #D47A91 100%);
             color: white;
             border: none;
             border-radius: 10px;
@@ -79,6 +84,24 @@
         }
 
         .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-export {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #F5B7C8 0%, #E39DAF 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-export:active {
             transform: scale(0.98);
         }
 
@@ -97,14 +120,14 @@
         input {
             width: 100%;
             padding: 12px;
-            border: 2px solid #e0e0e0;
+            border: 2px solid #F5D0DA;
             border-radius: 8px;
             font-size: 16px;
         }
 
         input:focus {
             outline: none;
-            border-color: #667eea;
+            border-color: #E39DAF;
         }
 
         .stats-grid {
@@ -115,10 +138,11 @@
         }
 
         .stat-card {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background: linear-gradient(135deg, #FFF0F4 0%, #FFE4EA 100%);
             padding: 15px;
             border-radius: 10px;
             text-align: center;
+            border: 1px solid #F5D0DA;
         }
 
         .stat-value {
@@ -139,7 +163,8 @@
             justify-content: space-between;
             align-items: center;
             padding: 12px;
-            background: #f9f9f9;
+            background: #FFF9FA;
+            border: 1px solid #F5D0DA;
             border-radius: 8px;
             margin-bottom: 8px;
         }
@@ -161,12 +186,13 @@
 
         .entry-user {
             font-size: 0.75em;
-            color: #9c27b0;
+            color: #D47A91;
             margin-top: 2px;
+            font-weight: 500;
         }
 
         .delete-btn {
-            background: #ff4757;
+            background: #F08CA0;
             color: white;
             border: none;
             padding: 8px 12px;
@@ -201,17 +227,19 @@
         .filter-btn {
             flex: 1;
             padding: 8px;
-            background: #f0f0f0;
-            border: none;
+            background: #FFF0F4;
+            border: 1px solid #F5D0DA;
             border-radius: 8px;
             font-size: 14px;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.3s;
+            color: #666;
         }
 
         .filter-btn.active {
-            background: #667eea;
+            background: #E39DAF;
             color: white;
+            border-color: #E39DAF;
         }
 
         .no-data {
@@ -237,81 +265,105 @@
             flex: 1;
             padding: 10px;
             background: white;
-            border: 2px solid #667eea;
+            border: 2px solid #E39DAF;
             border-radius: 8px;
-            color: #667eea;
+            color: #E39DAF;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s;
         }
 
         .user-btn.active {
-            background: #667eea;
+            background: #E39DAF;
             color: white;
+        }
+
+        .export-format {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .format-btn {
+            flex: 1;
+            padding: 10px;
+            background: #FFF0F4;
+            border: 1px solid #F5D0DA;
+            border-radius: 8px;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .format-btn:hover {
+            background: #E39DAF;
+            color: white;
+            border-color: #E39DAF;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>💧 Urine Tracker</h1>
-            <p>Shared Catheterization Log</p>
-            <div class="sync-status" id="syncStatus">Connecting...</div>
+            <h1>💧 Ester - Urine Tracker</h1>
+            <p>Registro Compartilhado de Cateterismo</p>
+            <div class="sync-status" id="syncStatus">Conectando...</div>
         </div>
 
         <div class="card">
             <button class="btn-primary" id="toggleFormBtn" onclick="toggleForm()">
-                + Add New Entry
+                + Adicionar Nova Entrada
             </button>
             
             <div class="form-wrapper" id="formWrapper">
                 <div class="user-select">
-                    <button class="user-btn" id="user1Btn" onclick="selectUser('You')">You</button>
-                    <button class="user-btn" id="user2Btn" onclick="selectUser('Wife')">Wife</button>
+                    <button class="user-btn" id="user1Btn" onclick="selectUser('Pai')">Pai</button>
+                    <button class="user-btn" id="user2Btn" onclick="selectUser('Mãe')">Mãe</button>
                 </div>
                 
                 <div class="form-group">
-                    <label for="dateInput">Date & Time</label>
+                    <label for="dateInput">Data e Hora</label>
                     <input type="datetime-local" id="dateInput">
                 </div>
                 
                 <div class="form-group">
                     <label for="volumeInput">Volume (ml)</label>
-                    <input type="number" id="volumeInput" placeholder="Enter volume" inputmode="decimal">
+                    <input type="number" id="volumeInput" placeholder="Digite o volume" inputmode="decimal">
                 </div>
                 
-                <button class="btn-primary" onclick="addEntry()">Save Entry</button>
+                <button class="btn-primary" onclick="addEntry()">Salvar Entrada</button>
             </div>
         </div>
 
         <div class="card">
-            <h3 style="margin-bottom: 15px;">Statistics</h3>
+            <h3 style="margin-bottom: 15px; color: #333;">Estatísticas</h3>
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-value" id="todayVolume">0 ml</div>
-                    <div class="stat-label">Today</div>
+                    <div class="stat-label">Hoje</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value" id="weekVolume">0 ml</div>
-                    <div class="stat-label">This Week</div>
+                    <div class="stat-label">Esta Semana</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value" id="avgDaily">0 ml</div>
-                    <div class="stat-label">Daily Avg</div>
+                    <div class="stat-label">Média Diária</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value" id="totalEntries">0</div>
-                    <div class="stat-label">Entries</div>
+                    <div class="stat-label">Total de Entradas</div>
                 </div>
             </div>
         </div>
 
         <div class="card">
-            <h3 style="margin-bottom: 15px;">Volume Trends</h3>
+            <h3 style="margin-bottom: 15px; color: #333;">Tendências de Volume</h3>
             <div class="filter-buttons">
-                <button class="filter-btn active" onclick="changeChartView('daily')">Daily</button>
-                <button class="filter-btn" onclick="changeChartView('weekly')">Weekly</button>
-                <button class="filter-btn" onclick="changeChartView('monthly')">Monthly</button>
+                <button class="filter-btn active" onclick="changeChartView('daily')">Diário</button>
+                <button class="filter-btn" onclick="changeChartView('weekly')">Semanal</button>
+                <button class="filter-btn" onclick="changeChartView('monthly')">Mensal</button>
             </div>
             <div class="chart-container">
                 <canvas id="chartCanvas"></canvas>
@@ -319,8 +371,17 @@
         </div>
 
         <div class="card">
-            <h3 style="margin-bottom: 15px;">Recent Entries</h3>
-            <div id="entriesList" class="loading">Loading entries...</div>
+            <h3 style="margin-bottom: 15px; color: #333;">Entradas Recentes</h3>
+            <div id="entriesList" class="loading">Carregando entradas...</div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 15px; color: #333;">Exportar Dados</h3>
+            <p style="color: #666; font-size: 14px; margin-bottom: 10px;">Escolha o formato para exportar todas as entradas:</p>
+            <div class="export-format">
+                <button class="format-btn" onclick="exportData('csv')">📊 Exportar CSV</button>
+                <button class="format-btn" onclick="exportData('txt')">📄 Exportar TXT</button>
+            </div>
         </div>
     </div>
 
@@ -333,8 +394,8 @@
 
     <script>
         // ============================================
-        // IMPORTANT: Replace this with YOUR Firebase config from Step 1
-        // ============================================
+        // IMPORTANTE: Substitua com SUA configuração do Firebase do Passo 1
+       // ============================================
         const firebaseConfig = {
             apiKey: "AIzaSyA554yp9Dt6IUCh_ffwsybwZyNCufqLfAQ",
             authDomain: "cateterismo-ester.firebaseapp.com",
@@ -351,14 +412,14 @@
         
         // Global variables
         let entries = [];
-        let selectedUser = 'You';
+        let selectedUser = 'Pai';
         let chart = null;
         let currentChartView = 'daily';
 
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {
             setDefaultDateTime();
-            selectUser('You');
+            selectUser('Pai');
             listenToEntries();
         });
 
@@ -374,14 +435,14 @@
             const wrapper = document.getElementById('formWrapper');
             const btn = document.getElementById('toggleFormBtn');
             wrapper.classList.toggle('active');
-            btn.textContent = wrapper.classList.contains('active') ? 'Cancel' : '+ Add New Entry';
+            btn.textContent = wrapper.classList.contains('active') ? 'Cancelar' : '+ Adicionar Nova Entrada';
         }
 
         // Select user
         function selectUser(user) {
             selectedUser = user;
-            document.getElementById('user1Btn').classList.toggle('active', user === 'You');
-            document.getElementById('user2Btn').classList.toggle('active', user === 'Wife');
+            document.getElementById('user1Btn').classList.toggle('active', user === 'Pai');
+            document.getElementById('user2Btn').classList.toggle('active', user === 'Mãe');
         }
 
         // Add entry to Firebase
@@ -390,12 +451,12 @@
             const volumeInput = document.getElementById('volumeInput');
             
             if (!dateInput.value || !volumeInput.value) {
-                alert('Please fill in all fields');
+                alert('Por favor, preencha todos os campos');
                 return;
             }
 
             if (!selectedUser) {
-                alert('Please select who is adding this entry');
+                alert('Por favor, selecione quem está adicionando esta entrada');
                 return;
             }
 
@@ -413,8 +474,8 @@
                 toggleForm();
                 
             } catch (error) {
-                console.error('Error adding entry:', error);
-                alert('Error saving entry. Please try again.');
+                console.error('Erro ao adicionar entrada:', error);
+                alert('Erro ao salvar entrada. Por favor, tente novamente.');
             }
         }
 
@@ -432,7 +493,7 @@
                     updateSyncStatus(true);
                     updateDisplay();
                 }, (error) => {
-                    console.error('Error listening to entries:', error);
+                    console.error('Erro ao buscar entradas:', error);
                     updateSyncStatus(false);
                 });
         }
@@ -440,18 +501,18 @@
         // Update sync status indicator
         function updateSyncStatus(synced) {
             const status = document.getElementById('syncStatus');
-            status.textContent = synced ? '✓ Synced' : '⚠ Offline';
+            status.textContent = synced ? '✓ Sincronizado' : '⚠ Offline';
             status.className = synced ? 'sync-status synced' : 'sync-status';
         }
 
         // Delete entry
         async function deleteEntry(id) {
-            if (confirm('Delete this entry?')) {
+            if (confirm('Deletar esta entrada?')) {
                 try {
                     await db.collection('entries').doc(id).delete();
                 } catch (error) {
-                    console.error('Error deleting entry:', error);
-                    alert('Error deleting entry. Please try again.');
+                    console.error('Erro ao deletar entrada:', error);
+                    alert('Erro ao deletar entrada. Por favor, tente novamente.');
                 }
             }
         }
@@ -503,7 +564,7 @@
             const list = document.getElementById('entriesList');
             
             if (entries.length === 0) {
-                list.innerHTML = '<div class="no-data">No entries yet. Add your first entry above!</div>';
+                list.innerHTML = '<div class="no-data">Nenhuma entrada ainda. Adicione sua primeira entrada acima!</div>';
                 return;
             }
 
@@ -512,21 +573,22 @@
                     <div class="entry-info">
                         <div class="entry-volume">${entry.volume} ml</div>
                         <div class="entry-date">${formatDateTime(entry.date)}</div>
-                        <div class="entry-user">Added by: ${entry.user}</div>
+                        <div class="entry-user">Adicionado por: ${entry.user}</div>
                     </div>
-                    <button class="delete-btn" onclick="deleteEntry('${entry.id}')">Delete</button>
+                    <button class="delete-btn" onclick="deleteEntry('${entry.id}')">Deletar</button>
                 </div>
             `).join('');
         }
 
-        // Format date/time
+        // Format date/time in Portuguese
         function formatDateTime(date) {
-            return date.toLocaleString('en-US', { 
-                month: 'short', 
+            const options = { 
                 day: 'numeric',
+                month: 'short',
                 hour: '2-digit',
                 minute: '2-digit'
-            });
+            };
+            return date.toLocaleString('pt-BR', options);
         }
 
         // Change chart view
@@ -556,8 +618,8 @@
                     datasets: [{
                         label: 'Volume (ml)',
                         data: data.values,
-                        backgroundColor: 'rgba(102, 126, 234, 0.5)',
-                        borderColor: 'rgba(102, 126, 234, 1)',
+                        backgroundColor: 'rgba(227, 157, 175, 0.5)',
+                        borderColor: 'rgba(227, 157, 175, 1)',
                         borderWidth: 2,
                         borderRadius: 5
                     }]
@@ -600,13 +662,13 @@
             entries.forEach(entry => {
                 let key;
                 if (currentChartView === 'daily') {
-                    key = entry.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                    key = entry.date.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
                 } else if (currentChartView === 'weekly') {
                     const weekStart = new Date(entry.date);
                     weekStart.setDate(weekStart.getDate() - weekStart.getDay());
-                    key = `Week ${weekStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+                    key = `Semana ${weekStart.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' })}`;
                 } else {
-                    key = entry.date.toLocaleDateString('en-US', { year: '2-digit', month: 'short' });
+                    key = entry.date.toLocaleDateString('pt-BR', { year: '2-digit', month: 'short' });
                 }
                 
                 aggregated[key] = (aggregated[key] || 0) + entry.volume;
@@ -618,6 +680,81 @@
                 labels: sorted.map(d => d[0]),
                 values: sorted.map(d => d[1])
             };
+        }
+
+        // Export data function
+        function exportData(format) {
+            if (entries.length === 0) {
+                alert('Não há dados para exportar');
+                return;
+            }
+
+            // Sort entries by date for export
+            const sortedEntries = [...entries].sort((a, b) => a.date - b.date);
+
+            let content = '';
+            let filename = '';
+            let mimeType = '';
+
+            if (format === 'csv') {
+                // Create CSV content
+                content = 'Data,Hora,Volume (ml),Adicionado por\n';
+                sortedEntries.forEach(entry => {
+                    const date = entry.date.toLocaleDateString('pt-BR');
+                    const time = entry.date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                    content += `${date},${time},${entry.volume},${entry.user}\n`;
+                });
+                filename = `ester_urine_tracker_${new Date().toISOString().slice(0,10)}.csv`;
+                mimeType = 'text/csv;charset=utf-8;';
+            } else {
+                // Create TXT content
+                content = 'ESTER - URINE TRACKER\n';
+                content += '=====================\n\n';
+                content += `Relatório gerado em: ${new Date().toLocaleString('pt-BR')}\n`;
+                content += `Total de entradas: ${sortedEntries.length}\n\n`;
+                content += '---ENTRADAS---\n\n';
+                
+                sortedEntries.forEach((entry, index) => {
+                    content += `Entrada #${index + 1}\n`;
+                    content += `Data: ${entry.date.toLocaleDateString('pt-BR')}\n`;
+                    content += `Hora: ${entry.date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}\n`;
+                    content += `Volume: ${entry.volume} ml\n`;
+                    content += `Adicionado por: ${entry.user}\n`;
+                    content += '---\n\n';
+                });
+
+                // Add statistics at the end
+                const totalVolume = sortedEntries.reduce((sum, e) => sum + e.volume, 0);
+                const avgVolume = totalVolume / sortedEntries.length;
+                
+                content += '\n---ESTATÍSTICAS---\n\n';
+                content += `Volume Total: ${totalVolume.toFixed(0)} ml\n`;
+                content += `Volume Médio: ${avgVolume.toFixed(1)} ml\n`;
+                content += `Período: ${sortedEntries[0].date.toLocaleDateString('pt-BR')} até ${sortedEntries[sortedEntries.length-1].date.toLocaleDateString('pt-BR')}\n`;
+                
+                filename = `ester_urine_tracker_${new Date().toISOString().slice(0,10)}.txt`;
+                mimeType = 'text/plain;charset=utf-8;';
+            }
+
+            // Create blob and download
+            const blob = new Blob([content], { type: mimeType });
+            const link = document.createElement('a');
+            
+            if (navigator.msSaveBlob) {
+                // IE 10+
+                navigator.msSaveBlob(blob, filename);
+            } else {
+                // Other browsers
+                link.href = URL.createObjectURL(blob);
+                link.download = filename;
+                link.style.display = 'none';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            // Show success message
+            alert(`Dados exportados com sucesso como ${format.toUpperCase()}!`);
         }
     </script>
 </body>
